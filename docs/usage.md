@@ -1,9 +1,8 @@
 # Use it
 
-Find a post, write a draft or schedule it with one short command, the same one your agent runs. WordPress's API speaks
-in numeric ids, raw block markup and status codes, and `wordpress` gives you Markdown and plain status words instead.
-
-You find last month's posts, a forgotten draft or a page's text in one line. An agent does the same from your request.
+Find last month's posts, finish a forgotten draft or schedule it for Monday morning, with commands that take Markdown
+and plain words such as `draft` instead of block markup. Your agent runs the same commands when you ask it in your own
+words.
 
 Every command starts with a profile, the name you gave one site's sign-in. `sync` copies your posts and pages into the
 WireCat local store, where the read commands find them. You need a signed-in profile: [install](installation.md) sets
@@ -60,8 +59,8 @@ copy.
 
 A sync that would mark most of the copy deleted at once marks nothing and says why: WordPress listed far fewer posts
 than the copy holds, most often because the sign-in lost rights. Check the sign-in first. If the posts really are
-gone, run `wordpress blog sync --allow-deletions <count>` with the number the message names. `--rescan` lists
-everything again but does not lift this hold. Only you can pass `--allow-deletions`: an MCP client is not offered it.
+gone, run `wordpress blog sync --allow-deletions 40`, with the number the message names in place of 40.
+`--rescan` lists everything again but does not lift this hold. Only you can pass `--allow-deletions`: an MCP client is not offered it.
 
 ## Read posts and pages
 
