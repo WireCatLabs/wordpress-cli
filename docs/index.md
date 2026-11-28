@@ -146,4 +146,5 @@ password.
 | Change a setting | [Settings](configuration.md) |
 | Something does not work | [When something goes wrong](troubleshooting.md) |
 | What is stored and sent | [Security](security.md) |
+| How wordpress differs from other WordPress tools | [Comparison](https://wirecat.dev/en/docs/wordpress/compare) |
 | What comes next | [Roadmap](roadmap.md) |
