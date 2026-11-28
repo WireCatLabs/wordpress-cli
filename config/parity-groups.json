@@ -1,7 +1,7 @@
 [
   {
     "name": "wordpress",
-    "members": ["wordpress", "tg", "max", "memo", "drive", "zm", "wa"],
+    "members": ["wordpress", "tg", "max", "wcat", "drive", "zm", "wa"],
     "covers": ["commands", "upgrade"],
     "differences": []
   }
