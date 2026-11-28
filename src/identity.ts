@@ -25,6 +25,7 @@ export const DESKTOP = {
   hosts: [],
   tagline: "Your WordPress posts and pages for your agent",
   syncs: "your posts, pages and tags",
+  mcpPort: 8756,
   signIn: {
     gives: "Lets your agent read your WordPress posts and pages, write drafts, and publish when you allow it.",
     asks:

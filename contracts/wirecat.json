@@ -2424,6 +2424,7 @@
       ]
     },
     "mcpServer": {
+      "port": 8756,
       "start": [
         "mcp",
         "server",
