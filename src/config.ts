@@ -1,11 +1,13 @@
 import {
+  CONTENT_WRITE_DEFAULTS,
+  CONTENT_WRITE_KEYS,
   type Configuration,
   commandPermissions,
+  contentAlsoChecks,
   serviceApiOperations,
   serviceApiPermissions,
   settingsFor,
-} from "@wirecat/cli-core/cli"
-import { CONTENT_WRITE_DEFAULTS, CONTENT_WRITE_KEYS, contentAlsoChecks } from "@wirecat/cli-core/content"
+} from "@wirecat/cli-core"
 import * as manifest from "./generated/manifest.js"
 import { IDENTITY } from "./identity.js"
 
