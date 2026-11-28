@@ -117,6 +117,13 @@ is enough: it holds no real data, so an agent may start it and run the check wit
    nohup node $D/proxy.mjs > $D/proxy.log 2>&1 & echo $! > $D/proxy.pid
    ```
 
+   Then send one request before the check. Playground 3.1.64 answers the first request after boot with a 302 to the
+   same address, and the sign-in refuses a redirect:
+
+   ```sh
+   curl -s -o /dev/null --cacert $D/tls/ca.crt https://localhost:18443/
+   ```
+
 6. Store the password in the keyring straight from the file, then run the check on the pull request's branch:
 
    ```sh
