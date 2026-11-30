@@ -2860,7 +2860,7 @@ wordpress posts search <words> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `words` | required | every word must match; prefixes of three letters or more match too. |
+| `words` | required | every word must match, or any with OR; "a phrase", -word to leave posts out; three letters start words. |
 
 | Option | What it does |
 |---|---|
@@ -2869,7 +2869,7 @@ wordpress posts search <words> [options]
 
 **Returns:** content hit — kind, external_id, deleted; every field: wordpress commands info posts search
 
-**Example:** `wordpress work posts search "pricing change"`
+**Example:** `wordpress work posts search 'pricing -draft'`
 
 ### `wordpress posts stats`
 
