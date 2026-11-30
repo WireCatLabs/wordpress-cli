@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**869 ✅ · 24 ⛔ · 0 ❌** — 190 commands, 703 options.
+**869 ✅ · 29 ⛔ · 0 ❌** — 194 commands, 704 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -883,6 +883,11 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `runs show` |  | ✅ |  |
 | `runs show` | `--problems` | ✅ |  |
 | `runs path` |  | ✅ |  |
+| `store info` |  | ⛔ | cli-core's createProgram mounts it on every CLI (cli-core #3525); its program, store-migrate and store tests drive it |
+| `store recover` |  | ⛔ | cli-core's createProgram mounts it on every CLI (cli-core #3525); its program, store-migrate and store tests drive it |
+| `store recover run` |  | ⛔ | cli-core's createProgram mounts it on every CLI (cli-core #3525); its program, store-migrate and store tests drive it |
+| `store migrate` |  | ⛔ | cli-core's createProgram mounts it on every CLI (cli-core #3525); its program, store-migrate and store tests drive it |
+| `store migrate` | `--no-backup` | ⛔ | cli-core's createProgram mounts it on every CLI (cli-core #3525); its program, store-migrate and store tests drive it |
 | `help` |  | ✅ |  |
 | *global* | `--version` | ⛔ | Commander answers before any command runs, so the trace never sees it; `pnpm version:check` checks it |
 | *global* | `--verbose` | ✅ |  |

@@ -143,5 +143,9 @@
   "api wp-pattern-category-create": "write",
   "api wp-pattern-category-get": "read",
   "api wp-pattern-category-update": "write",
-  "api wp-pattern-category-delete": "write"
+  "api wp-pattern-category-delete": "write",
+  "store info": "read",
+  "store recover": "read",
+  "store recover run": "write",
+  "store migrate": "write"
 }
