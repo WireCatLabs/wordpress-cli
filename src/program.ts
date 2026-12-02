@@ -7,6 +7,7 @@ import {
   commandsCommand,
   configCommand,
   createProgram as createSharedProgram,
+  type FirstScreen,
   outputFor,
   ProfileTokenStore,
   type ProgramDefinition,
@@ -45,8 +46,21 @@ const mcpCommand = () =>
     signedIn: (profile, env, keyring) => new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
   })
 
+const FIRST_SCREEN: FirstScreen = {
+  can: [
+    { command: "sync", does: "copy the site's posts and pages; searchable with wcat" },
+    { command: "posts list status:draft", does: "narrow by status, type, tag, author or date" },
+    { command: "posts show <id>", does: "a post as Markdown, with its tags and authors" },
+    { command: "posts create --text-file <md>", does: "a new draft from Markdown; never published" },
+    { command: "posts publish <id> --at-time …", does: "publish now, or schedule it" },
+    { command: "posts unpublish <id>", does: "back to a draft" },
+    { command: "api media-list", does: "media, comments, menus and the rest of the API" },
+  ],
+}
+
 export const definition = (): ProgramDefinition => ({
   app: IDENTITY,
+  firstScreen: FIRST_SCREEN,
   // The daily "a newer version exists" line after a command that succeeded; <PREFIX>_NO_UPDATE_CHECK turns it off.
   update,
   // The whole object: cli-core refuses a command by its key only when it gets the permission table too.
