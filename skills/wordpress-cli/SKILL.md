@@ -1,6 +1,10 @@
 ---
 name: wordpress-cli
-description: Read and write the owner's self-hosted WordPress site with wordpress, the WireCat CLI - posts and pages of every status as Markdown in a local copy, drafts written, updated, published, scheduled or trashed, and the WordPress API (media, comments, menus). Use when a task needs what the owner published or drafted, or a post written or published.
+description: >-
+  The owner's self-hosted WordPress site through wordpress, the WireCat CLI: sync posts and pages of every status,
+  write, update, publish, schedule or trash drafts, and media, comments and menus through the API. To find or read
+  what a post says (even when the question names WordPress), start with `wcat search all`; wordpress's own search and
+  reads are the fallback when wcat is not installed.
 metadata:
   openclaw:
     requires:
@@ -27,7 +31,7 @@ run the command without one and ask the owner which of the listed profiles to us
 ## Typical flow
 
 1. Bring the copy up to date: `wordpress <profile> sync --json`; read `complete` and its gaps.
-2. Find: `wcat search all '<a few words>'`, or `wordpress <profile> posts list status:draft --json` by status, type,
+2. Find: `wcat search all '<a few words>' --compact`, or `wordpress <profile> posts list status:draft --json` by status, type,
    tag, author or `published:` time.
 3. Read one: `wordpress <profile> posts show <id> --json`: its text as Markdown, tags and authors by name.
 4. Write a draft: `posts create --title '<title>' --text-file <path> --json`, or change one with `posts update <id>`.
