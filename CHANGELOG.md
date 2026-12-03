@@ -2,6 +2,24 @@
 
 Notable changes to `@wirecat/wordpress-cli`. One section per version, newest first.
 
+## 0.8.1 — 03.12.2026
+
+### Fixed
+
+- **Times show in your computer's zone with its offset**, such as `2026-01-15 00:30 +01:00`. `--json` keeps the UTC
+  fields and adds a `<field>_local` beside each one, plus `meta.timezone`.
+- **Built on @wirecat/cli-core 3.9.0 and @wirecat/cli-base 3.2.1** (were 3.6.3 and 3.1.4).
+- **`wordpress --help` names `wcat search all`** for a search across all your WireCat data, and `wcat --help` for the
+  other tools, in place of the list of every WireCat tool.
+- **The API skill's large groups list their commands** under a `## Contents` heading at the top of each group.
+- **The skill's description sends every read and search to `wcat search all`**, even when the question names
+  WordPress; `wordpress`'s own search and reads are the fallback when wcat is not installed. In a test, an agent
+  picked a skill by its description and never tried wcat.
+- **A shorter agent skill.** `skill show` prints the core, the typical flow and the common mistakes in 3.5 KB (was
+  5.7 KB); writing and publishing are in `wordpress skill show writing`. It says to search with `wcat search all`
+  first and to use `wordpress`'s own search when wcat is not installed.
+- **`wordpress --help` lists what you can do** with wordpress, in seven lines.
+
 ## 0.8.0 — 30.11.2026
 
 ### Added
