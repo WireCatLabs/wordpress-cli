@@ -1892,7 +1892,7 @@
         "posts",
         "search"
       ],
-      "summary": "find posts in the copy by the words of their title and text",
+      "summary": "find posts in the copy by the words of their title and text, and by meaning…",
       "effects": {
         "remote": "none",
         "local": "read"

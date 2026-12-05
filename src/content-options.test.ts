@@ -44,6 +44,7 @@ it("every option of the content commands runs over a synced copy", async () => {
     ["posts", "list", "--limit", "1", "--page", "1"],
     ["posts", "show", first],
     ["posts", "search", "post", "--limit", "1", "--page", "1"],
+    ["posts", "search", "post", "--exact"],
     ["posts", "stats", first],
     ["users", "list", "--limit", "1", "--page", "1"],
     ["tags", "list", "--limit", "1", "--page", "1"],
@@ -104,6 +105,12 @@ it("every option of the content commands runs over a synced copy", async () => {
   expect(post(first)?.content).toEqual({ raw: embed })
   await ok(["posts", "update", first, "--text-file", text, "--replace-body", "--yes"])
   expect(String(post(first)?.content?.raw)).toContain("A short post.")
+  await ok(["posts", "update", first, "--text", "Typed on the command line.", "--yes"])
+  expect(String(post(first)?.content?.raw)).toContain("Typed on the command line.")
+  const typed = (await ok(["posts", "create", "--title", "Typed", "--text", "A typed post.", "--yes"])).json() as {
+    item: { post: { external_id: string } }
+  }
+  expect(String(post(typed.item.post.external_id)?.content?.raw)).toContain("A typed post.")
 
   await ok(["posts", "publish", first, "--yes"])
   expect(post(first)?.status).toBe("publish")

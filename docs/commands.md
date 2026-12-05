@@ -2852,7 +2852,7 @@ wordpress posts show <post>
 
 ### `wordpress posts search`
 
-find posts in the copy by the words of their title and text
+find posts in the copy by the words of their title and text, and by meaning once wcat sync built their vectors
 
 ```sh
 wordpress posts search <words> [options]
@@ -2860,16 +2860,17 @@ wordpress posts search <words> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `words` | required | every word must match, or any with OR; "a phrase", -word to leave posts out; three letters start words. |
+| `words` | required | every word must match, or any with OR; "a phrase", -word to leave posts out; three letters start words; a question finds what holds some of its words. |
 
 | Option | What it does |
 |---|---|
+| `--exact` | words as written: no other forms, no nearest spellings, no meaning. |
 | `--limit <n>` | rows per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** content hit — kind, external_id, deleted; every field: wordpress commands info posts search
 
-**Example:** `wordpress work posts search 'pricing -draft'`
+**Example:** `wordpress work posts search 'pricing -draft'`, `wordpress work posts search "how do we price the team plan?"`
 
 ### `wordpress posts stats`
 
@@ -2900,7 +2901,8 @@ wordpress posts create [options]
 | Option | What it does |
 |---|---|
 | `--title <title>` | the post's title. |
-| `--text-file <path>` | the text as Markdown, from a file, or - for stdin. |
+| `--text <text>` | the text as Markdown, as typed here; or --text-file. |
+| `--text-file <path>` | the text as Markdown, from a file, or - for stdin; or --text. |
 | `--description <text>` | the short text lists show, the excerpt. |
 | `--slug <slug>` | the address's last part. |
 | `--tags <ids>` | its tags and categories, by comma-separated ids as tags list shows them; replaces them. |
@@ -2908,7 +2910,7 @@ wordpress posts create [options]
 
 **Returns:** content write — operation_id, post; every field: wordpress commands info posts create
 
-**Example:** `wordpress work posts create --title 'Version 3' --text-file notes.md`
+**Example:** `wordpress work posts create --title 'Version 3' --text-file notes.md`, `wordpress work posts create --title 'Version 3' --text 'Version 3 is out.'`
 
 ### `wordpress posts update`
 
@@ -2927,7 +2929,8 @@ wordpress posts update <post> [options]
 | Option | What it does |
 |---|---|
 | `--title <title>` | the post's title. |
-| `--text-file <path>` | the text as Markdown, from a file, or - for stdin. |
+| `--text <text>` | the text as Markdown, as typed here; or --text-file. |
+| `--text-file <path>` | the text as Markdown, from a file, or - for stdin; or --text. |
 | `--description <text>` | the short text lists show, the excerpt. |
 | `--slug <slug>` | the address's last part. |
 | `--tags <ids>` | its tags and categories, by comma-separated ids as tags list shows them; replaces them. |

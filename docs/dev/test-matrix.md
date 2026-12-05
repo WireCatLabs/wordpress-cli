@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**869 ✅ · 29 ⛔ · 0 ❌** — 194 commands, 704 options.
+**872 ✅ · 29 ⛔ · 0 ❌** — 194 commands, 707 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -798,11 +798,13 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `posts list` | `--page` | ✅ |  |
 | `posts show` |  | ✅ |  |
 | `posts search` |  | ✅ |  |
+| `posts search` | `--exact` | ✅ |  |
 | `posts search` | `--limit` | ✅ |  |
 | `posts search` | `--page` | ✅ |  |
 | `posts stats` |  | ✅ |  |
 | `posts create` |  | ✅ |  |
 | `posts create` | `--title` | ✅ |  |
+| `posts create` | `--text` | ✅ |  |
 | `posts create` | `--text-file` | ✅ |  |
 | `posts create` | `--description` | ✅ |  |
 | `posts create` | `--slug` | ✅ |  |
@@ -810,6 +812,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `posts create` | `--type` | ✅ |  |
 | `posts update` |  | ✅ |  |
 | `posts update` | `--title` | ✅ |  |
+| `posts update` | `--text` | ✅ |  |
 | `posts update` | `--text-file` | ✅ |  |
 | `posts update` | `--description` | ✅ |  |
 | `posts update` | `--slug` | ✅ |  |
