@@ -2,6 +2,36 @@
 
 Notable changes to `@wirecat/wordpress-cli`. One section per version, newest first.
 
+## 0.8.3 — 08.12.2026
+
+### Added
+
+- **`wordpress posts search` finds posts and pages by meaning too**, once `wcat sync` built their vectors, and a
+  question finds the posts that hold some of its words. `--exact` matches the words as written. Each hit says how it
+  was found (`found_by`). From cli-core 3.14.7.
+- **`posts create` and `posts update` take `--text`**, the text as Markdown typed on the command line, beside
+  `--text-file`.
+
+### Fixed
+
+- **A write refuses `WCWP_TOKEN` when the computer has several profiles.** The variable signs in whichever profile
+  runs, so a write under one could go out as another's site. `posts create`, `update`, `publish`, `unpublish` and
+  `delete`, and every write in the `api` group, now answer `configuration_error` with `session.shared-token` and the
+  profiles' names. Reads go on, and one profile
+  writes as before. Unset the variable and sign each profile in, or keep one profile.
+- **Built on @wirecat/cli-core 3.14.7 and @wirecat/cli-base 3.2.8** (were 3.12.0 and 3.2.5), with cross-spawn 7.1.1
+  (GHSA-w3gc-668g-rf8f).
+- **`mcp add` and `mcp config` name the package's pnpm link, not its versioned folder.** An entry written before
+  broke after an upgrade. Run `wordpress <profile> mcp add <client>` once to rewrite it.
+- **Built on @wirecat/cli-core 3.17.5 and @wirecat/cli-base 3.3.2 (0.8.2 on npm has 3.12.0 and 3.2.5).** Search by
+  meaning uses `embeddinggemma-gpu` by default: the same EmbeddingGemma model through llama.cpp, 3-5x faster where a
+  GPU answers, and a store moves to it a part per sync. Every WireCat tool that shares the store must be on this
+  core, or it embeds the old vectors again. No console window flashes on Windows when a tool starts a program or a
+  schedule runs. `mcp add hermes` adds the profile's MCP server to Hermes Agent.
+- **A refused write names the line that allows it.** A permission level, a write switch or the read-only lock now
+  refuses with the reason `permission.level`, `permission.ceiling` or `permission.read-only-lock` and the command the
+  owner runs, with the real profile. A caller that matched the old refusal text sees new words.
+
 ## 0.8.2 — 03.12.2026
 
 ### Fixed
