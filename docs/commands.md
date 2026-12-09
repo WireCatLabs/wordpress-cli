@@ -109,6 +109,30 @@ wordpress session list
 
 **Example:** `wordpress session list`, `wordpress session list --json`
 
+## `wordpress account`
+
+this profile on this computer
+
+### `wordpress account remove`
+
+sign the profile out, then forget it on this computer: its settings, its saved sign-in and its files; --keep-data leaves its messages in the store, where search still finds them, --delete-data deletes them; asks first, or --yes
+
+**Changes something on this computer only.**
+
+```sh
+wordpress account remove [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--keep-data` | leave what the store holds of this account, still searchable. |
+| `--delete-data` | delete what the store and the tool's own files hold of this account. |
+| `--dry-run` | list what it would remove and keep, and change nothing. |
+
+**Returns:** account removal — profile, data, dry_run, account, revoked, config_file, removed, kept; every field: wordpress commands info account remove
+
+**Example:** `wordpress personal account remove --keep-data --dry-run`, `wordpress personal account remove --delete-data --yes`
+
 ## `wordpress api`
 
 the raw WordPress API, one command per operation of its index at /wp-json
