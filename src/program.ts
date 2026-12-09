@@ -19,6 +19,7 @@ import {
   upgradeCommand,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
+import { accountCommand } from "./commands/account.js"
 import { apiCommand } from "./commands/api.js"
 import { contentCommands } from "./commands/content.js"
 import { sessionCommand } from "./commands/session.js"
@@ -68,6 +69,7 @@ export const definition = (): ProgramDefinition => ({
   commands: () => [
     commandsCommand(IDENTITY),
     sessionCommand(),
+    accountCommand(),
     apiCommand(),
     ...contentCommands(),
     appDoctorCommand(IDENTITY, configuration, { packageName: PACKAGE }),
