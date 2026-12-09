@@ -69,7 +69,7 @@ In [WireCat Desktop](https://wirecat.dev/en/download), add WordPress from the to
 user name and an application password when it asks. Or in a terminal:
 
 ```sh
-npm install -g @wirecat/wordpress-cli
+pnpm add -g @wirecat/wordpress-cli   # or: npm install -g @wirecat/wordpress-cli
 wordpress skill install          # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
 wordpress blog session start --site blog.example.com --login anna   # paste your application password
 wordpress blog sync              # copy your posts, pages, tags and authors
