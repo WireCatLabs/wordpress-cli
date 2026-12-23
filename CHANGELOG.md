@@ -2,6 +2,26 @@
 
 Notable changes to `@wirecat/wordpress-cli`. One section per version, newest first.
 
+## 0.11.0 — 23.12.2026
+
+### Changed — may break callers
+
+- **`session end` fails when the keyring is locked** (cli-core 3.23.0), with `provider_unavailable` and reason
+  `credentials.unreachable` (exit 12). It answered that nothing was signed in, with exit 0, and the sign-in was there
+  again after the unlock. Watch for: a script that signs out must unlock the keyring first and run it again.
+- **A posts or pages command of a profile that is not signed in carries the reason `auth.missing`.** It carried the
+  general reason of its code. Watch for: a script that matched the general reason must match this one.
+
+### Fixed
+
+- **A service that is down is no longer reported as a locked keyring** (cli-base 3.9.0). The error's reason is
+  `provider.unavailable`; since the last version it was `credentials.unreachable`.
+- **A connection that breaks while an answer is read is `network_error` or `timeout`**, not an internal error.
+- Built on @wirecat/cli-core 3.23.0 and @wirecat/cli-base 3.9.0 (were 3.22.0 and 3.8.0).
+- **`posts publish` publishes a scheduled post now.** WordPress kept the post scheduled for its old date, also after
+  `unpublish`, and the command ended as a success. The post now goes out with the present time, and the command fails if
+  WordPress still holds it as scheduled.
+
 ## 0.10.0 — 14.12.2026
 
 ### Changed — may break callers
